@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-50: #f1f5ee;
+  --color-forest-100: #dfe9d8;
+  --color-forest-200: #bfd3b2;
+  --color-forest-500: #3d6b2f;
+  --color-forest-600: #2b531e;
+  --color-forest-700: #234418;
+  --color-forest-800: #1b3513;
+  --color-forest-900: #13260d;
+
+  --color-cream-50: #fdfbf6;
+  --color-cream-100: #f8f3e8;
+  --color-cream-200: #efe6d2;
+
+  --color-gold-300: #dcc39a;
+  --color-gold-400: #c9a66b;
+  --color-gold-500: #b08a4f;
+  --color-gold-600: #8f6d3a;
+
+  --color-ink: #23262a;
+  --color-ink-soft: #4a4f55;
+
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-4xl: 2rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-cream-50 text-ink font-sans antialiased;
+    font-feature-settings: "ss01";
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif text-forest-800;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  ::selection { @apply bg-forest-600 text-cream-50; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-gold-500; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-gold-600;
+  }
+  .eyebrow::before { content: ""; @apply h-px w-6 bg-gold-500; }
+  .grain {
+    background-image: radial-gradient(rgba(35, 68, 24, 0.06) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .field {
+    @apply w-full rounded-xl border border-forest-100 bg-white px-4 py-3 text-[0.95rem] text-ink placeholder:text-ink-soft/50 transition focus:border-forest-500 focus:outline-none focus:ring-4 focus:ring-forest-100;
+  }
+  .field[aria-invalid="true"] { @apply border-red-400 focus:ring-red-100; }
+}
